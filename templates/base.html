@@ -1,0 +1,73 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}StreakKeeper — Build habits that stick{% endblock %}</title>
+  <meta name="description" content="{% block meta_description %}StreakKeeper is a free, minimalist daily habit tracker. Log a check-in in one tap, watch your streak grow, and see your consistency on a simple calendar heatmap.{% endblock %}">
+  <link rel="canonical" href="{{ request.build_absolute_uri }}">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{% block og_title %}StreakKeeper — Build habits that stick{% endblock %}">
+  <meta property="og:description" content="{% block og_description %}A free, minimalist daily habit tracker. One tap to check in, a streak that keeps you honest.{% endblock %}">
+  <meta property="og:url" content="{{ request.build_absolute_uri }}">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="icon" type="image/svg+xml" href="{% static 'img/favicon.svg' %}">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav__row">
+      <a class="nav__brand" href="{% url 'home' %}">
+        <img src="{% static 'img/flame.svg' %}" alt="" width="28" height="28">
+        StreakKeeper
+      </a>
+      <button class="nav__toggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span>
+      </button>
+      <nav class="nav__links">
+        {% if user.is_authenticated %}
+          <a class="btn btn--ghost btn--sm" href="{% url 'habits:dashboard' %}">Dashboard</a>
+          <form method="post" action="{% url 'accounts:logout' %}" style="margin:0;">
+            {% csrf_token %}
+            <button class="btn btn--ghost btn--sm" type="submit">Log out</button>
+          </form>
+        {% else %}
+          <a class="btn btn--ghost btn--sm" href="{% url 'accounts:login' %}">Log in</a>
+          <a class="btn btn--primary btn--sm" href="{% url 'accounts:signup' %}">Get started</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap" style="padding-top:20px;">
+      {% if messages %}
+        <ul class="messages">
+          {% for message in messages %}
+            <li class="{{ message.tags }}">{{ message }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    </div>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__row">
+      <span>&copy; {% now "Y" %} StreakKeeper. A portfolio demo project — no real accounts, no spam.</span>
+      <span>Built with Django, vanilla CSS &amp; JS.</span>
+    </div>
+  </footer>
+
+  <script src="{% static 'js/app.js' %}"></script>
+  {% block extra_scripts %}{% endblock %}
+</body>
+</html>

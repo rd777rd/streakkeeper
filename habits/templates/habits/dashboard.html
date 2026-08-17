@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — StreakKeeper{% endblock %}
+{% block content %}
+<div class="wrap" style="padding-bottom:60px;">
+  <div class="page-head">
+    <div>
+      <h1>Today</h1>
+      <p>{{ today|date:"l, F j" }} — {{ habit_rows|length }} habit{{ habit_rows|length|pluralize }} to check in on.</p>
+    </div>
+    <a class="btn btn--primary" href="{% url 'habits:add' %}">+ New habit</a>
+  </div>
+
+  {% if has_habits %}
+    <div class="habit-list">
+      {% for row in habit_rows %}
+        {% with habit=row.habit %}
+        <div class="habit-card">
+          <button
+            class="habit-card__check{% if row.checked_today %} is-checked{% endif %}"
+            type="button"
+            data-checkin-toggle="{% url 'habits:toggle' habit.pk %}"
+            data-habit-id="{{ habit.pk }}"
+            aria-pressed="{% if row.checked_today %}true{% else %}false{% endif %}"
+            aria-label="Toggle today's check-in for {{ habit.name }}"
+          >{% if row.checked_today %}✓{% endif %}</button>
+
+          <div class="habit-card__body">
+            <h3><span class="dot dot--{{ habit.color }}"></span> <a href="{% url 'habits:detail' habit.pk %}" style="text-decoration:none;">{{ habit.name }}</a></h3>
+            {% if habit.description %}<p>{{ habit.description }}</p>{% endif %}
+          </div>
+
+          <div class="habit-card__streak">
+            🔥 <span data-streak-for="{{ habit.pk }}">{{ row.streak }} day{{ row.streak|pluralize }}</span>
+          </div>
+
+          <div class="habit-card__actions">
+            <a class="btn btn--ghost btn--sm" href="{% url 'habits:edit' habit.pk %}">Edit</a>
+          </div>
+
+          <noscript>
+            <form method="post" action="{% url 'habits:toggle' habit.pk %}">
+              {% csrf_token %}
+              <button class="btn btn--sm btn--primary" type="submit">{% if row.checked_today %}Undo today{% else %}Check in{% endif %}</button>
+            </form>
+          </noscript>
+        </div>
+        {% endwith %}
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty-state">
+      <h2>No habits yet</h2>
+      <p>Add your first habit and start your streak today.</p>
+      <a class="btn btn--primary" href="{% url 'habits:add' %}">+ New habit</a>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

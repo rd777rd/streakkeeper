@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+{% load static %}
+{% block extra_head %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "StreakKeeper",
+  "applicationCategory": "LifestyleApplication",
+  "operatingSystem": "Any (web browser)",
+  "description": "A free, minimalist daily habit tracker with one-tap check-ins, streak tracking, and a calendar heatmap.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+{% endblock %}
+{% block content %}
+
+<section class="hero">
+  <div class="wrap hero__grid">
+    <div>
+      <span class="eyebrow">Free daily habit tracker</span>
+      <h1>Build habits that stick, one check-in at a time.</h1>
+      <p class="hero__lead">
+        StreakKeeper is a minimalist habit tracker built for people who want
+        consistency, not clutter. Add a habit, tap to check in, and watch your
+        streak grow on a simple calendar heatmap — no ads, no subscriptions, no noise.
+      </p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="{% url 'accounts:signup' %}">Start tracking — it's free</a>
+        <a class="btn btn--ghost" href="{% url 'accounts:login' %}">I already have an account</a>
+      </div>
+    </div>
+    <div class="hero__art" aria-hidden="true">
+      <svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0" y="0" width="320" height="220" rx="16" fill="#fff9f2"/>
+        <g>
+          <rect x="18" y="18" width="284" height="52" rx="12" fill="#ffffff" stroke="#efe4d6"/>
+          <circle cx="44" cy="44" r="16" fill="#2f9e4f"/>
+          <path d="M37 44l5 5 10-11" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="72" y="34" width="120" height="10" rx="5" fill="#241c15" opacity="0.85"/>
+          <rect x="72" y="48" width="80" height="7" rx="3.5" fill="#a89a89"/>
+          <rect x="240" y="30" width="46" height="20" rx="10" fill="#ffe3da"/>
+        </g>
+        <g>
+          <rect x="18" y="82" width="284" height="52" rx="12" fill="#ffffff" stroke="#efe4d6"/>
+          <circle cx="44" cy="108" r="16" fill="#efe4d6"/>
+          <rect x="72" y="98" width="140" height="10" rx="5" fill="#241c15" opacity="0.85"/>
+          <rect x="72" y="112" width="90" height="7" rx="3.5" fill="#a89a89"/>
+        </g>
+        <g>
+          <rect x="18" y="146" width="284" height="52" rx="12" fill="#ffffff" stroke="#efe4d6"/>
+          <circle cx="44" cy="172" r="16" fill="#2f9e4f"/>
+          <path d="M37 172l5 5 10-11" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="72" y="162" width="100" height="10" rx="5" fill="#241c15" opacity="0.85"/>
+          <rect x="72" y="176" width="70" height="7" rx="3.5" fill="#a89a89"/>
+          <rect x="240" y="158" width="46" height="20" rx="10" fill="#ffe3da"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="wrap">
+    <div class="section__head">
+      <h2>Everything a habit tracker needs. Nothing it doesn't.</h2>
+      <p>No streak-shaming push notifications, no monetized "insights." Just the loop that actually works: show up, check in, see it add up.</p>
+    </div>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-card__icon" style="background:#ffe3da;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e8502f" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>
+        </div>
+        <h3>One-tap check-ins</h3>
+        <p>Mark a habit done in a single tap from your dashboard. No forms, no friction, works great on mobile.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card__icon" style="background:#d7f3ef;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1f9e8e" stroke-width="2"><path d="M4 19l5-5 4 4 7-9"/></svg>
+        </div>
+        <h3>Real streak math</h3>
+        <p>Your current streak, longest streak, and total check-ins — calculated honestly, with a one-day grace window so a late night doesn't erase your progress.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card__icon" style="background:#fbe7c8;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e8a33d" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 3v3M16 3v3"/></svg>
+        </div>
+        <h3>Calendar heatmap</h3>
+        <p>Twelve weeks of history at a glance for every habit, so you can see your consistency instead of guessing at it.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card__icon" style="background:#ece5fb;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8b6fd1" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h.01M15 9h.01M8 15c1 1.3 2.4 2 4 2s3-.7 4-2"/></svg>
+        </div>
+        <h3>Actually free</h3>
+        <p>No paywalled "pro" streaks, no ad trackers. Sign up with a username and a password — that's it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap" style="text-align:center;">
+    <h2>Pick one habit. Start today.</h2>
+    <p style="color:var(--ink-soft); max-width:52ch; margin:0 auto 20px;">The habits that stick are the ones you can see. Create your first habit in under a minute.</p>
+    <a class="btn btn--primary" href="{% url 'accounts:signup' %}">Create your free account</a>
+  </div>
+</section>
+
+{% endblock %}

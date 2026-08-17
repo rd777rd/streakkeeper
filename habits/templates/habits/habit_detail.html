@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}{{ habit.name }} — StreakKeeper{% endblock %}
+{% block content %}
+<div class="wrap" style="padding-bottom:60px;">
+  <div class="page-head">
+    <div>
+      <h1><span class="dot dot--{{ habit.color }}"></span> {{ habit.name }}</h1>
+      {% if habit.description %}<p>{{ habit.description }}</p>{% endif %}
+    </div>
+    <div style="display:flex; gap:10px;">
+      <a class="btn btn--ghost" href="{% url 'habits:edit' habit.pk %}">Edit</a>
+      <a class="btn btn--ghost" href="{% url 'habits:dashboard' %}">&larr; Dashboard</a>
+    </div>
+  </div>
+
+  <button
+    class="btn btn--primary"
+    type="button"
+    data-checkin-toggle="{% url 'habits:toggle' habit.pk %}"
+    data-habit-id="{{ habit.pk }}"
+    data-label-checked="✓ Checked in today"
+    data-label-unchecked="Check in for today"
+  >{% if checked_today %}✓ Checked in today{% else %}Check in for today{% endif %}</button>
+
+  <div class="stat-row">
+    <div class="stat-tile">
+      <div class="stat-tile__value">🔥 <span data-streak-for="{{ habit.pk }}">{{ streak }}</span></div>
+      <div class="stat-tile__label">Current streak</div>
+    </div>
+    <div class="stat-tile">
+      <div class="stat-tile__value">{{ longest }}</div>
+      <div class="stat-tile__label">Longest streak</div>
+    </div>
+    <div class="stat-tile">
+      <div class="stat-tile__value">{{ total }}</div>
+      <div class="stat-tile__label">Total check-ins</div>
+    </div>
+  </div>
+
+  <h2 style="font-size:1.1rem;">Last 12 weeks</h2>
+  <div class="heatmap">
+    <div class="heatmap__grid">
+      {% for week in weeks %}
+        {% for day in week %}
+          <span class="heatmap__cell{% if day.checked %} is-checked{% endif %}" title="{{ day.date|date:'M j, Y' }}{% if day.checked %} — done{% endif %}"></span>
+        {% endfor %}
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

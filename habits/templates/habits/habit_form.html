@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}{% if mode == "edit" %}Edit habit{% else %}New habit{% endif %} — StreakKeeper{% endblock %}
+{% block content %}
+<div class="wrap">
+  <div class="auth-shell" style="min-height:auto; padding:24px 0 60px;">
+    <div class="auth-card" style="max-width:440px;">
+      <h1>{% if mode == "edit" %}Edit habit{% else %}New habit{% endif %}</h1>
+      <p class="auth-card__sub">
+        {% if mode == "edit" %}Update the details for "{{ habit.name }}."{% else %}What do you want to do consistently?{% endif %}
+      </p>
+      <form method="post" novalidate>
+        {% csrf_token %}
+        {% for field in form.visible_fields %}
+          <div class="field">
+            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {% if field.name == "color" %}
+              <div class="color-picker">
+                {% for radio in field %}
+                  <label>{{ radio.tag }} {{ radio.choice_label }}</label>
+                {% endfor %}
+              </div>
+            {% else %}
+              {{ field }}
+            {% endif %}
+            {% if field.errors %}<div class="field-errors">{{ field.errors|striptags }}</div>{% endif %}
+          </div>
+        {% endfor %}
+        <div style="display:flex; gap:10px; margin-top:8px;">
+          <button class="btn btn--primary" type="submit">{% if mode == "edit" %}Save changes{% else %}Add habit{% endif %}</button>
+          {% if mode == "edit" %}
+            <a class="btn btn--ghost" href="{% url 'habits:detail' habit.pk %}">Cancel</a>
+          {% else %}
+            <a class="btn btn--ghost" href="{% url 'habits:dashboard' %}">Cancel</a>
+          {% endif %}
+        </div>
+      </form>
+
+      {% if mode == "edit" %}
+        <form method="post" action="{% url 'habits:delete' habit.pk %}" style="margin-top:20px; border-top:1px solid var(--border); padding-top:16px;"
+              onsubmit="return confirm('Delete “{{ habit.name }}” and all of its check-ins? This can’t be undone.');">
+          {% csrf_token %}
+          <button class="btn btn--danger btn--sm" type="submit">Delete habit</button>
+        </form>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}
